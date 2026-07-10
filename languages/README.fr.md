@@ -66,21 +66,26 @@ agy plugin validate .
 ## 🛠️ Spécifications des Commandes et Paramètres
 
 ### 📂 `/memory <action> [parameter]`
-Gère et ingère de la documentation dans votre coffre Obsidian basée sur le modèle LLM-Wiki de Karpathy. Si aucun coffre n'est configuré, il vous demandera son chemin d'accès.
-* **Ingest** (`/memory ingest`) : Scanne les fichiers bruts dans `raw/`, crée des ébauches wiki dans `wiki/` et met à jour l'index.
-* **Query** (`/memory query "terme"`) : Effectue des recherches rapides par mot-clé dans toutes vos pages wiki.
-* **Lint** (`/memory lint`) : Vérifie les liens brisés et les pages orphelines, offrant des corrections automatiques.
+Synchronise et gère les directives locales en utilisant l'architecture LLM-Wiki de Karpathy.
+- **Spécifications des Dossiers & Stockage**:
+  - Configure le chemin du coffre dans `~/.gemini/antigravity-cli/memory_config.json`.
+  - L'emplacement par défaut/recommandé du coffre est dans votre dossier documents personnel (par exemple, `~/Documents/code_brain/` ou `~/Documents/ObsidianVault/`).
+- **Actions**:
+  - `/memory` (ou `/memory workspace`): Synchronise les règles locales de `GEMINI.md` dans une note de projet (`wiki/Projects/<nom_du_projet>.md`) dans le coffre.
+  - `/memory ingest`: Scanne les fichiers bruts dans `raw/`, crée des ébauches wiki dans `wiki/` et met à jour l'index.
+  - `/memory query "terme"`: Effectue des recherches rapides par mot-clé dans toutes vos pages wiki.
+  - `/memory lint`: Vérifie les liens brisés et les pages orphelines, offrant des corrections automatiques.
+
+### ⚡ `/compact [nom_de_session]`
+Extrait le contenu du journal de conversation actif (`transcript.jsonl`), écrit un résumé dans `raw/Sessions/` de votre coffre Obsidian et lance une ingestion silencieuse.
+1. Exécutez `/compact [nom_de_session]`.
+2. **Étape Manuelle `/clear`**: Vous devez exécuter manuellement la commande intégrée `/clear` dans le chat pour réinitialiser le contexte de mémoire active. L'assistant ne peut pas déclencher `/clear` automatiquement car la fenêtre de contexte et le tampon d'écran sont strictement gérés par l'application CLI hôte.
+3. Au début de la nouvelle session, l'agent lira la page de session dans Obsidian pour restaurer l'état.
 
 ### 📊 `/insights [scope] [timeframe]`
 Génère des statistiques d'utilisation des outils et ouvre un tableau de bord interactif dans votre navigateur.
 * **Scope** : `workspace` (défaut, filtre uniquement le projet actuel) ou `global` (regroupe tous les espaces de travail).
 * **Timeframe** : `all` (défaut, analyse tout l'historique) ou `month` (limite aux 30 derniers jours).
-
-### ⚡ `/compact [nom_de_session]`
-Extrait le contenu de la conversation actuelle, l'écrit dans `raw/Sessions/` dans votre coffre Obsidian et lance une ingestion silencieuse.
-1. Exécutez `/compact base-de-donnees`.
-2. Une fois terminé, effacez la terminal avec `/clear`.
-3. Au début de la nouvelle session, l'agent lira la page de session dans Obsidian pour restaurer l'état.
 
 ---
 

@@ -66,21 +66,26 @@ agy plugin validate .
 ## 🛠️ Especificaciones de Comandos y Parámetros
 
 ### 📂 `/memory <action> [parameter]`
-Administra e ingesta documentación en tu bóveda de Obsidian basada en el patrón LLM-Wiki de Karpathy. Si es la primera vez que se ejecuta, te solicitará la ruta de tu bóveda para guardarla.
-* **Ingest** (`/memory ingest`): Examina archivos crudos en `raw/`, crea borradores ordenados en `wiki/` y actualiza el índice.
-* **Query** (`/memory query "término"`): Realiza búsquedas rápidas por palabras clave en todos tus documentos wiki.
-* **Lint** (`/memory lint`): Identifica páginas huérfanas o enlaces rotos y ofrece corregir el índice de forma automática.
+Sincroniza y gestiona las directrices locales utilizando el diseño LLM-Wiki de Karpathy.
+- **Especificaciones de Carpetas y Almacenamiento**:
+  - Configura la ruta de la bóveda en `~/.gemini/antigravity-cli/memory_config.json`.
+  - La ubicación recomendada de la bóveda es dentro de tu directorio de documentos personales (por ejemplo, `~/Documents/code_brain/` o `~/Documents/ObsidianVault/`).
+- **Acciones**:
+  - `/memory` (o `/memory workspace`): Sincroniza las reglas de tu `GEMINI.md` local como una nota de proyecto (`wiki/Projects/<nombre_del_proyecto>.md`) en la bóveda.
+  - `/memory ingest`: Examina archivos crudos en `raw/`, crea borradores ordenados en `wiki/` y los enlaza en el índice.
+  - `/memory query "término"`: Realiza búsquedas rápidas por palabras clave en todos tus documentos wiki.
+  - `/memory lint`: Identifica páginas huérfanas o enlaces rotos y ofrece corregir el índice de forma automática.
+
+### ⚡ `/compact [nombre_de_sesion]`
+Recupera el historial reciente de chat (`transcript.jsonl`), escribe un resumen estructurado en `raw/Sessions/` dentro de tu bóveda Obsidian e inicia la ingesta silenciosa.
+1. Ejecuta `/compact [nombre_de_sesion]`.
+2. **Paso Manual `/clear`**: Debes ejecutar de forma manual el comando `/clear` en la ventana del chat para limpiar el contexto activo. El asistente no puede ejecutar `/clear` automáticamente debido a limitaciones del cliente terminal, ya que el buffer de pantalla y la sesión de contexto son controlados estrictamente por la aplicación CLI padre.
+3. Al iniciar la terminal limpia, el asistente leerá automáticamente el archivo de sesión para restaurar el contexto del trabajo sin ocupar tokens.
 
 ### 📊 `/insights [scope] [timeframe]`
 Compila métricas de uso de herramientas locales y abre un panel interactivo visual en el navegador.
 * **Scope**: `workspace` (defecto, filtra solo el proyecto actual) o `global` (consolida todos los workspaces en el historial).
 * **Timeframe**: `all` (defecto, analiza todo el historial acumulado) o `month` (limita el análisis a los últimos 30 días).
-
-### ⚡ `/compact [nombre_de_sesion]`
-Recupera el historial reciente de chat, escribe un resumen en `raw/Sessions/` dentro de tu bóveda Obsidian e ingesta las referencias silenciosamente.
-1. Ejecuta `/compact base-de-datos`.
-2. Una vez completado, limpia la terminal con el comando nativo `/clear`.
-3. Al iniciar la terminal limpia, el asistente leerá automáticamente el archivo de sesión para restaurar el contexto del trabajo sin ocupar tokens.
 
 ---
 

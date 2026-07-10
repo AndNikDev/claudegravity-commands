@@ -66,21 +66,26 @@ agy plugin validate .
 ## 🛠️ Specifiche dei Comandi e Parametri
 
 ### 📂 `/memory <action> [parameter]`
-Gestisce e sincronizza la documentazione nel tuo vault Obsidian basandoti sul modello LLM-Wiki di Karpathy. Se non configurato, ti verrà richiesto il percorso del vault.
-* **Ingest** (`/memory ingest`): Esegue la scansione dei file grezzi in `raw/`, crea bozze nella wiki in `wiki/` e aggiorna l'indice.
-* **Query** (`/memory query "termine"`): Esegue ricerche rapide per parola chiave in tutte le pagine della wiki.
-* **Lint** (`/memory lint`): Verifica la presenza di collegamenti interrotti e pagine orfane, con auto-correzione.
+Sincronizza e gestisce le direttive locali utilizzando il design LLM-Wiki di Karpathy.
+- **Specifiche delle Cartelle & Archiviazione**:
+  - Configura il percorso del vault in `~/.gemini/antigravity-cli/memory_config.json`.
+  - La posizione predefinita/raccomandata del vault è all'interno della cartella documenti personale (ad esempio, `~/Documents/code_brain/` o `~/Documents/ObsidianVault/`).
+- **Azioni**:
+  - `/memory` (o `/memory workspace`): Sincronizza le regole locali di `GEMINI.md` in una nota di progetto (`wiki/Projects/<nome_del_progetto>.md`) nel vault.
+  - `/memory ingest`: Esegue la scansione dei file grezzi in `raw/`, crea bozze nella wiki in `wiki/` e aggiorna l'indice.
+  - `/memory query "termine"`: Esegue ricerche rapide per parola chiave in tutte le pagine della wiki.
+  - `/memory lint`: Verifica la presenza di collegamenti interrotti e pagine orfane, con auto-correzione dell'indice.
+
+### ⚡ `/compact [nome_della_sessione]`
+Estrae i dettagli dal log di conversazione attivo (`transcript.jsonl`), scrive un riassunto strutturato in `raw/Sessions/` del tuo vault Obsidian e avvia la compilazione silenziosa.
+1. Esegui `/compact [nome_della_sessione]`.
+2. **Fase Manuale `/clear`**: Devi eseguire manualmente la comando integrata `/clear` nella chat per pulire il contesto di memoria attiva. L'assistente non può avviare `/clear` automaticamente poiché la finestra di contesto e il buffer di schermo sono gestiti strettamente dall'applicazione CLI host.
+3. All'avvio della sessione pulita, l'agente leggerà il file di sessione in Obsidian per ripristinare lo stato.
 
 ### 📊 `/insights [scope] [timeframe]`
 Compila statistiche di sviluppo locale e apre una dashboard interattiva nel browser predefinito.
 * **Scope**: `workspace` (default, filtra solo il progetto corrente) o `global` (consolida tutti gli workspace).
-* **Timeframe**: `all` (default, tutto lo storico) o `month` (limita agli ultimi 30 dias).
-
-### ⚡ `/compact [nome_della_sessione]`
-Recupera l'historico di chat recente, ne scrive un riassunto in `raw/Sessions/` nel tuo vault Obsidian e avvia la compilazione silenziosa.
-1. Esegui `/compact database`.
-2. Dopodiché, pulisci la terminale con il comando `/clear`.
-3. All'avvio della sessione pulita, l'agente leggerà il file di sessione per ripristinare il contesto con zero spreco di token.
+* **Timeframe**: `all` (default, tutto lo storico) o `month` (limita agli ultimi 30 giorni).
 
 ---
 

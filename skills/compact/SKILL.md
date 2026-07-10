@@ -34,5 +34,7 @@ This prevents "context rot" and maintains high model performance during long dev
 
 ### Phase 3: Context Reset & Stateless Resumption
 1. Display the summary output to the user.
-2. Instruct the user to run the built-in command **`/clear`** to wipe the active context window clean.
+2. **User Action Required**: Run the built-in slash command **`/clear`** in your chat prompt to wipe the active context window clean.
+   > [!NOTE]
+   > *Why isn't this automatic?* The context window and terminal screen buffer are managed strictly by the client application session. For security and architectural reasons, the agent cannot programmatically force-clear the user's terminal or reset the active memory transcript from a sub-process tool call.
 3. Once the context is reset, the agent will automatically read the latest session card page inside the Obsidian vault (`wiki/Sessions/{date}_{session_name}.md`) to restore complete situational awareness and resume task execution.

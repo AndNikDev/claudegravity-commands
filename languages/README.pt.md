@@ -66,21 +66,26 @@ agy plugin validate .
 ## 🛠️ Especificações de Comandos e Parâmetros
 
 ### 📂 `/memory <action> [parameter]`
-Sincroniza e gerencia a documentação no seu cofre do Obsidian baseado no modelo LLM-Wiki de Karpathy. Se for o primeiro uso, o script solicitará a rota da bóveda.
-* **Ingest** (`/memory ingest`): Examina arquivos brutos em `raw/`, cria esboços wiki em `wiki/` e atualiza o índice.
-* **Query** (`/memory query "termo"`): Realiza buscas rápidas por palavras-chave em todos os documentos wiki.
-* **Lint** (`/memory lint`): Identifica links quebrados ou arquivos órfãos, com opção de auto-correção.
+Sincroniza e gerencia as diretrizes locais utilizando o padrão LLM-Wiki de Karpathy.
+- **Especificações de Pastas e Armazenamento**:
+  - Configura o caminho do cofre em `~/.gemini/antigravity-cli/memory_config.json`.
+  - A localização recomendada do cofre é dentro do seu diretório de documentos pessoais (por exemplo, `~/Documents/code_brain/` ou `~/Documents/ObsidianVault/`).
+- **Ações**:
+  - `/memory` (ou `/memory workspace`): Sincroniza as regras do seu `GEMINI.md` local como uma nota de projeto (`wiki/Projects/<nome_do_projeto>.md`) no cofre.
+  - `/memory ingest`: Examina arquivos brutos em `raw/`, cria esboços wiki em `wiki/` e os vincula no índice.
+  - `/memory query "termo"`: Realiza buscas rápidas por palavras-chave em todos os documentos wiki.
+  - `/memory lint`: Identifica links quebrados ou arquivos órfãos, com opção de auto-correção do índice.
+
+### ⚡ `/compact [nome_da_sessao]`
+Extrai o conteúdo do log de conversação ativo (`transcript.jsonl`), grava um resumo estruturado sob `raw/Sessions/` no seu cofre do Obsidian e inicia o ingest silencioso.
+1. Execute `/compact [nome_da_sessao]`.
+2. **Passo Manual `/clear`**: Você deve executar manualmente o comando integrado `/clear` na janela de chat para limpar o contexto de memória ativa. O assistente não pode acionar `/clear` de forma automática porque o buffer de tela e a sessão de contexto são estritamente gerenciados pelo aplicativo CLI hospedeiro.
+3. Ao iniciar a nova tela limpa, o assistente lerá a página de sessão no Obsidian para restaurar o estado.
 
 ### 📊 `/insights [scope] [timeframe]`
 Compila métricas de uso e abre um painel dinâmico no seu navegador padrão.
 * **Scope**: `workspace` (padrão, filtra o projeto atual) ou `global` (consolida todos os workspaces).
 * **Timeframe**: `all` (padrão, analisa todo o histórico) ou `month` (limita aos últimos 30 dias).
-
-### ⚡ `/compact [nome_da_sessao]`
-Extrai o conteúdo do chat atual, escreve um resumo em `raw/Sessions/` no seu cofre do Obsidian e inicia o ingest silencioso.
-1. Execute `/compact banco-de-dados`.
-2. Em seguida, limpe o terminal com `/clear`.
-3. Ao iniciar a nova tela limpa, o assistente lerá a página de sessão no Obsidian para restaurar o estado.
 
 ---
 

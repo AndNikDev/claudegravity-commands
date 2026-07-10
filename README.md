@@ -66,21 +66,26 @@ agy plugin validate .
 ## 🛠️ Command Specifications & CLI Arguments
 
 ### 📂 `/memory <action> [parameter]`
-Sincronizes and manages local guidelines using Karpathy's LLM-Wiki layout. If no Vault is registered, it asks for the folder path and persists it in configuration settings.
-* **Ingest** (`/memory ingest`): Automatically parses raw files, drafts stub wiki cards, and interlinks them.
-* **Query** (`/memory query "term"`): Runs keyword search across all your local wiki notes.
-* **Lint** (`/memory lint`): Checks for broken wiki links or orphan files, automatically updating the root index.
+Syncs and manages local guidelines using Karpathy's LLM-Wiki layout. 
+- **Folder & Storage Specifications**:
+  - Configures the vault path in `~/.gemini/antigravity-cli/memory_config.json`.
+  - The default/recommended vault location is inside your documents directory (e.g. `~/Documents/code_brain/` or `~/Documents/ObsidianVault/`).
+- **Actions**:
+  - `/memory` (or `/memory workspace`): Syncs local `GEMINI.md` rules into a project wiki page (`wiki/Projects/<project_name>.md`) in the vault.
+  - `/memory ingest`: Automatically parses raw files, drafts stub wiki cards, and interlinks them.
+  - `/memory query "term"`: Runs keyword search across all your local wiki notes.
+  - `/memory lint`: Checks for broken wiki links or orphan files, offering automatic index updates.
+
+### ⚡ `/compact [session_name]`
+Extracts details from the active conversation log (`transcript.jsonl`), writes an immutable summary to the Obsidian vault under `raw/Sessions/`, and triggers a silent wiki ingestion.
+1. Run `/compact [session_name]`.
+2. **Manual `/clear` Step**: You must manually execute the built-in `/clear` command in the chat window to reset active memory context. The assistant cannot trigger `/clear` automatically because the context window and screen buffer are strictly controlled by the host CLI client engine.
+3. Upon terminal reset, the agent will look up the latest wiki session file inside the Obsidian vault to restore workspace state with 0 context overhead.
 
 ### 📊 `/insights [scope] [timeframe]`
 Compiles developmental statistics and opens a beautiful interactive dashboard in your browser.
 * **Scope**: `workspace` (default, details only for the current project folder) or `global` (aggregates metrics across all directories).
 * **Timeframe**: `all` (default, parses entire history logs) or `month` (limits scan to the last 30 days).
-
-### ⚡ `/compact [session_name]`
-Extracts details from the current conversation transcript, writes an immutable record to the Obsidian vault, and triggers a silent wiki compilation.
-1. Run `/compact refactor-database`.
-2. Once complete, run the native command `/clear`.
-3. At the start of the clean session, the agent will look up the Obsidian session page to restore exact workspace state.
 
 ---
 
