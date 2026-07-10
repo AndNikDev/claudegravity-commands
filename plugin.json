@@ -1,0 +1,19 @@
+{
+  "name": "claudegravity-commands",
+  "version": "1.0.0",
+  "description": "An advanced Antigravity plugin porting essential developer workspace setup commands and comprehensive system diagnostics.",
+  "author": {
+    "name": "Nikolayk M."
+  },
+  "repository": "https://github.com/AndNikDev/claudegravity-commands",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "skills",
+    "commands",
+    "init",
+    "doctor",
+    "diagnostics",
+    "workspace"
+  ]
+}
