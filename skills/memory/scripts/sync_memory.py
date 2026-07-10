@@ -27,6 +27,31 @@ if os.name == 'nt':
 def get_home_dir():
     return os.path.expanduser("~")
 
+def get_documents_dir(home):
+    # Check for common XDG user directories configuration in Linux
+    xdg_config = os.path.join(home, ".config", "user-dirs.dirs")
+    if os.path.exists(xdg_config):
+        try:
+            with open(xdg_config, "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("XDG_DOCUMENTS_DIR"):
+                        match = re.search(r'XDG_DOCUMENTS_DIR="([^"]+)"', line)
+                        if match:
+                            path = match.group(1)
+                            path = path.replace("$HOME", home).replace("${HOME}", home)
+                            if os.path.exists(path):
+                                return path
+        except Exception:
+            pass
+            
+    # Check common localized folders
+    for folder in ["Documentos", "Documents", "Documenti", "Meus Documentos"]:
+        candidate = os.path.join(home, folder)
+        if os.path.exists(candidate):
+            return candidate
+            
+    return os.path.join(home, "Documents")
+
 def load_memory_config():
     config_dir = os.path.join(get_home_dir(), ".gemini", "antigravity-cli")
     config_path = os.path.join(config_dir, "memory_config.json")
@@ -508,7 +533,6 @@ def main():
     saved_vault_path = config.get("obsidian_vault_path")
     
     vault_path = None
-    # Parse CLI command arguments if any
     action = None
     query_term = None
     
@@ -518,9 +542,11 @@ def main():
             action = arg
             if arg == "query" and len(sys.argv) > 2:
                 query_term = " ".join(sys.argv[2:])
+        elif arg == "workspace":
+            pass
         else:
             print(f"{RED}Unknown argument: {sys.argv[1]}{RESET}")
-            print("Usage: sync_memory.py [ingest | query <search_term> | lint]")
+            print("Usage: sync_memory.py [ingest | query <search_term> | lint | workspace]")
             sys.exit(1)
 
     if saved_vault_path:
@@ -532,9 +558,10 @@ def main():
         print(f"{BOLD}{BLUE}         WIKI / OBSIDIAN MEMORY SYNC TOOL         {RESET}")
         print(f"{BOLD}{BLUE}=================================================={RESET}\n")
         home = get_home_dir()
+        docs_dir = get_documents_dir(home)
         default_vault_options = [
-            os.path.join(home, "Documents", "SecondBrain"),
-            os.path.join(home, "Documents", "ObsidianVault"),
+            os.path.join(docs_dir, "SecondBrain"),
+            os.path.join(docs_dir, "ObsidianVault"),
             os.path.join(os.getcwd(), ".obsidian-vault")
         ]
         
@@ -560,12 +587,7 @@ def main():
     
     # Verify/create directory
     if not os.path.exists(vault_path):
-        if action:
-            # Cannot prompt if non-interactive, but since we are running in terminal we can
-            create_it = input(f"\nDirectory '{vault_path}' does not exist. Create it? (y/n): ").strip().lower()
-        else:
-            create_it = input(f"\nDirectory '{vault_path}' does not exist. Create it? (y/n): ").strip().lower()
-            
+        create_it = input(f"\nDirectory '{vault_path}' does not exist. Create it? (y/n): ").strip().lower()
         if create_it in ['y', 'yes']:
             os.makedirs(vault_path, exist_ok=True)
             print(f"{GREEN}✔ Created directory: {vault_path}{RESET}")
